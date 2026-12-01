@@ -1258,8 +1258,9 @@ function recipesScreen(){
   if(!all.length)return phone('Recipes','Ideas from what you have',null,`<div class="card empty">${badge('meal','')}<div class="name">Nothing to cook with yet</div><div class="note">Add groceries and recipes that use up your food first will show here.</div><button class="btn" data-a="sheet" style="max-width:220px">${svg(P.plus,'ii')}Add groceries</button></div>`,null,
     `<button class="back" data-a="go" data-v="staples" aria-label="Kitchen staples">${svg(P.kitchen)}</button>`);
   const early=isEarly(),maxMiss=early?3:1;
-  let M=RECIPES.map(recipeMatch).filter(m=>m.fridgeCount&&m.miss.length<=maxMiss).sort((a,b)=>b.score-a.score);
   const f=S.rfilter||'use';
+  /* 'All ideas' lists every built-in recipe, ranked, even when the fridge matches none of them; the other filters only show recipes the fridge can help with */
+  let M=RECIPES.map(recipeMatch).filter(m=>f==='all'||(m.fridgeCount&&m.miss.length<=maxMiss)).sort((a,b)=>b.score-a.score);
   const shown=f==='use'?M.filter(m=>m.urgent.length):f==='ready'?M.filter(m=>!m.miss.length):M;
   const card=m=>`<button class="card rcard" data-a="ropen" data-v="${m.rc.id}"><div class="row"><div class="name">${esc(m.rc.name)}</div>${m.urgent.length?`<span class="pill warn">Uses ${m.urgent.length} expiring</span>`:''}</div>
     <div class="meta">${svg(P.clock,'ii')}${m.rc.mins} min · serves ${m.rc.serves}</div>
