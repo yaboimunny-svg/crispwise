@@ -1,0 +1,274 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Crispwise Magnet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Besley:wght@600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one working column. The model viewer sits on top, the build sheet (parts, wiring, phone link, power, printing) underneath. */
+:root{
+  --bg:#FBF8E6; --surface:#FFFDF3; --ink:#1C110C; --muted:#6B5A48; --line:#E4DCB8;
+  --green:#216F54; --green-ink:#FFFFFF; --tan:#C9A56E; --stage:#EFE8C8; --warn:#9B2D20;
+  --display:'Besley',Georgia,serif; --body:'Inter',system-ui,-apple-system,sans-serif; --mono:'JetBrains Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#1C110C; --surface:#26180F; --ink:#F5F0DE; --muted:#C2B39A; --line:#3E2C1E;
+  --green:#87C38F; --green-ink:#14211A; --tan:#C9A56E; --stage:#2A1C12; --warn:#E58A7B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1C110C; --surface:#26180F; --ink:#F5F0DE; --muted:#C2B39A; --line:#3E2C1E;
+  --green:#87C38F; --green-ink:#14211A; --tan:#C9A56E; --stage:#2A1C12; --warn:#E58A7B; color-scheme:dark}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:15px/1.55 var(--body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 48px}
+.wrap{max-width:1080px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+h1,h2{font-family:var(--display);font-weight:700;letter-spacing:-.01em;text-wrap:balance;margin:0}
+h1{font-size:clamp(28px,4.4vw,40px);line-height:1.1}
+h2{font-size:21px}
+p{margin:0}
+.lede{color:var(--muted);max-width:62ch}
+header{display:flex;flex-direction:column;gap:8px}
+.tag{font:500 11.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--green)}
+.dims{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 13px var(--mono);color:var(--muted)}
+.dims b{color:var(--ink);font-weight:500}
+
+/* viewer */
+.viewer{display:flex;flex-direction:column;gap:10px}
+.stage{position:relative;background:var(--stage);border-radius:18px;overflow:hidden;aspect-ratio:16/10;max-width:100%;min-height:300px;touch-action:none}
+.stage canvas{display:block;width:100%;height:100%}
+.hint{position:absolute;left:14px;bottom:12px;font:12px var(--mono);color:var(--muted);pointer-events:none}
+.pick{position:absolute;right:12px;top:12px;max-width:min(300px,70%);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13px;box-shadow:0 6px 20px rgb(0 0 0 / .08)}
+.pick b{display:block;font-weight:600}
+.loading{position:absolute;inset:0;display:grid;place-items:center;font:13px var(--mono);color:var(--muted)}
+.controls{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center}
+.group{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.group>span{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+button.v{font:500 13.5px var(--body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:7px 13px;cursor:pointer}
+button.v[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--green-ink)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--green);outline-offset:2px}
+.sw{width:26px;height:26px;border-radius:50%;border:2px solid var(--line);cursor:pointer;padding:0}
+.sw[aria-pressed="true"]{border-color:var(--ink)}
+input[type=range]{accent-color:var(--green);width:150px}
+
+/* build sheet */
+.sheet{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:18px}
+section{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}
+section.wide{grid-column:1/-1}
+.note{color:var(--muted);font-size:13.5px}
+.tbl{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font:500 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td code,.mono{font:12.5px var(--mono)}
+tfoot td{font-weight:600;border-bottom:0}
+ol.steps{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:8px}
+ol.steps li::marker{font:500 13px var(--mono);color:var(--green)}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.flow div{border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.flow b{font-family:var(--display);font-size:16px}
+.flow .k{font:500 11px var(--mono);color:var(--green);letter-spacing:.06em}
+@media (max-width:640px){.flow{grid-template-columns:1fr}.stage{aspect-ratio:1/1}}
+.change{border-left:3px solid var(--tan);padding-left:10px;font-size:13.5px}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto}}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="tag">CEN100 · Group 2 · Hardware prototype</div>
+    <h1>Crispwise Magnet</h1>
+    <p class="lede">An e-paper screen for the fridge door that shows which food to use first. It sleeps almost all the time, wakes at 6 a.m. to refresh, and takes your fridge list from the Crispwise app over Wi-Fi.</p>
+    <div class="dims"><span><b>96 × 46 × 16</b> mm</span><span><b>2.9″</b> e-paper, 296 × 128</span><span>about <b>70 g</b></span><span><b>4</b> × N52 magnets</span><span>USB-C charging</span></div>
+  </header>
+
+  <div class="viewer">
+    <div class="stage" id="stage">
+      <div class="loading" id="loading">Loading model…</div>
+      <div class="pick" id="pick" hidden></div>
+      <div class="hint">Drag to turn · pinch or scroll to zoom · tap a part</div>
+    </div>
+    <div class="controls">
+      <div class="group" role="group" aria-label="Camera"><span>View</span>
+        <button class="v" id="vFront" aria-pressed="true">Front</button>
+        <button class="v" id="vBack" aria-pressed="false">Back</button>
+        <button class="v" id="vTop" aria-pressed="false">Top edge</button>
+      </div>
+      <div class="group"><span><label for="explode">Explode</label></span><input type="range" id="explode" min="0" max="1" step="0.01" value="0"></div>
+      <div class="group"><button class="v" id="xray" aria-pressed="false">See inside</button></div>
+      <div class="group" role="group" aria-label="Shell colour"><span>Shell</span>
+        <button class="sw" data-c="#216F54" style="background:#216F54" aria-label="Green" aria-pressed="true"></button>
+        <button class="sw" data-c="#F2EAC4" style="background:#F2EAC4" aria-label="Cream" aria-pressed="false"></button>
+        <button class="sw" data-c="#C9A56E" style="background:#C9A56E" aria-label="Tan" aria-pressed="false"></button>
+        <button class="sw" data-c="#2B231E" style="background:#2B231E" aria-label="Charcoal" aria-pressed="false"></button>
+      </div>
+    </div>
+  </div>
+
+  <div class="sheet">
+    <section class="wide">
+      <h2>How it gets your fridge from the phone</h2>
+      <div class="flow">
+        <div><span class="k">ON THE MAGNET</span><b>Press the top button</b><span class="note">It joins your Wi-Fi and shows “Ready to sync” for 3 minutes.</span></div>
+        <div><span class="k">IN THE APP</span><b>History › Send to magnet</b><span class="note">The app opens <span class="mono">crispwise.local/sync</span> with your list inside the link.</span></div>
+        <div><span class="k">ON THE FRIDGE</span><b>Screen redraws</b><span class="note">The page hands the list to the magnet, it shows “On your fridge”, and the magnet goes back to sleep.</span></div>
+      </div>
+      <p class="note">Why Wi-Fi and not Bluetooth: a web app on an iPhone can't use Bluetooth, but it can open a page on your home network. The first time, the magnet makes its own network called <span class="mono">Crispwise-Setup</span>; join it once and pick your home Wi-Fi. Each morning it counts the days down by itself and checks the Government of Canada recall feed, so it stays current between syncs. If a recall mentions something on your list, the bottom line turns into a recall alert.</p>
+    </section>
+
+    <section>
+      <h2>Parts</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>Part</th><th>Pick</th><th class="n">≈ USD</th></tr></thead>
+        <tbody>
+          <tr><td>Microcontroller</td><td>ESP32-C3 SuperMini (Wi-Fi + BLE)</td><td class="n">2.50–4</td></tr>
+          <tr><td>Screen</td><td>Waveshare 2.9″ e-Paper Module, SPI</td><td class="n">15–21</td></tr>
+          <tr><td>Battery</td><td>3.7 V 1200 mAh LiPo, 603450 (6 × 34 × 50 mm)</td><td class="n">6–12</td></tr>
+          <tr><td>Charger</td><td>TP4056 USB-C module with protection</td><td class="n">0.80–1.50</td></tr>
+          <tr><td>Regulator</td><td>HT7333 or MCP1700-3302 (3.3 V LDO)</td><td class="n">0.50–1</td></tr>
+          <tr><td>Button</td><td>6 × 6 × 9.5 mm tact switch</td><td class="n">0.10–0.30</td></tr>
+          <tr><td>Magnets</td><td>4 × N52 disc, 10 × 2 mm</td><td class="n">1.50–3</td></tr>
+          <tr><td>Small parts</td><td>2 × 1 MΩ, 1 × 100 kΩ, 100 nF, foam tape</td><td class="n">0.20–0.50</td></tr>
+          <tr><td>Enclosure</td><td>About 25 g PETG or PLA</td><td class="n">0.60–1</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">Total per magnet</td><td class="n">27–44</td></tr></tfoot>
+      </table></div>
+      <p class="change">Two changes from the draft list. AP2112K idles at about 55 µA, which would be the biggest drain while asleep, so the regulator is an HT7333 (about 4 µA) or MCP1700 (about 1.6 µA). The battery voltage is read through two 1 MΩ resistors so the divider draws under 2 µA.</p>
+    </section>
+
+    <section>
+      <h2>Battery life estimate</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>State</th><th>Current × time</th><th class="n">mAh / day</th></tr></thead>
+        <tbody>
+          <tr><td>Asleep</td><td>≈ 20 µA × 24 h</td><td class="n">0.48</td></tr>
+          <tr><td>6 a.m. refresh</td><td>≈ 90 mA × 6 s Wi-Fi + screen</td><td class="n">0.16</td></tr>
+          <tr><td>One sync a day</td><td>≈ 85 mA × 30 s to 3 min</td><td class="n">0.7–4.3</td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="2">1200 mAh × 80% usable</td><td class="n">≈ 6 months – 1.5 years</td></tr></tfoot>
+      </table></div>
+      <p class="note">Estimates from typical datasheet currents, not measurements. Two things the numbers depend on: feed 3.3 V straight to the SuperMini's 3V3 pin, and remove its red power LED. The longer end allows for the battery slowly losing charge on its own. Check with a USB power meter before you quote a figure in the report.</p>
+    </section>
+
+    <section>
+      <h2>Wiring</h2>
+      <div class="tbl"><table>
+        <thead><tr><th>SuperMini pin</th><th>Goes to</th></tr></thead>
+        <tbody>
+          <tr><td class="mono">GPIO4</td><td>e-paper CLK</td></tr>
+          <tr><td class="mono">GPIO6</td><td>e-paper DIN</td></tr>
+          <tr><td class="mono">GPIO7</td><td>e-paper CS</td></tr>
+          <tr><td class="mono">GPIO1 · 2 · 3</td><td>e-paper DC · RST · BUSY</td></tr>
+          <tr><td class="mono">GPIO5</td><td>Button to GND, plus 100 kΩ pull-up to 3V3</td></tr>
+          <tr><td class="mono">GPIO0</td><td>Middle of 1 MΩ / 1 MΩ divider from battery +, 100 nF to GND</td></tr>
+          <tr><td class="mono">3V3</td><td>LDO output (LDO input from TP4056 OUT+)</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <section>
+      <h2>Print and assemble</h2>
+      <ol class="steps">
+        <li>Print both parts in PETG (PLA works too): 0.2 mm layers, 3 walls, 20% infill, no supports. Front shell goes face-down, back plate goes with the magnet side down.</li>
+        <li>Flash the firmware over the SuperMini's USB-C before it goes in the case.</li>
+        <li>Drop the screen into the shell, face first. The pocket holds it square to the window.</li>
+        <li>On the back plate: battery inside its fence, charger against the right-hand stop so its USB-C lines up with the side hole, SuperMini and LDO on foam tape, switch into the cradle with the plunger pointing up.</li>
+        <li>Glue the four magnets into their pockets, all with the same pole facing out.</li>
+        <li>Press the plate in until both long edges click. The notch on the bottom edge lets you pry it open.</li>
+      </ol>
+      <p class="note">Measure where the pixels sit on your exact screen. The window is set 2.5 mm off-centre toward the end without the ribbon cable, and that is one number (<span class="mono">ACTIVE_OFF_X</span>) in the CAD script.</p>
+    </section>
+  </div>
+</div>
+
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+
+const stage=document.getElementById('stage'),pick=document.getElementById('pick');
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;
+stage.prepend(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(32,1,1,2000);
+const controls=new OrbitControls(camera,renderer.domElement);
+controls.enableDamping=true;controls.minDistance=70;controls.maxDistance=420;
+scene.add(new THREE.HemisphereLight(0xfff8e8,0x6b5a48,1.6));
+const key=new THREE.DirectionalLight(0xffffff,2.2);key.position.set(80,120,160);scene.add(key);
+const rim=new THREE.DirectionalLight(0xffffff,1.0);rim.position.set(-120,40,-140);scene.add(rim);
+
+// CAD has the screen at z=0 facing -z. Turn it so the screen faces the camera.
+const cad=new THREE.Group();cad.rotation.y=Math.PI;cad.position.z=0;scene.add(cad);
+const centre=new THREE.Vector3(0,0,-8);   // middle of the 16 mm depth, after the turn
+
+const PARTS=[
+ // file, colour, how far it moves when exploded (mm, toward the back is +), name, what it is
+ ['crispwise_front_shell','shell',-34,'Front shell','Printed bezel and walls. The window is sized to the 66.9 × 29.1 mm pixel area with a 1 mm chamfer.'],
+ ['part_display_panel','#D9D6CC',-16,'E-paper panel','Waveshare 2.9″ module. Keeps its picture with no power at all.'],
+ ['part_display_pcb','#24508F',-14,'Screen driver board','Part of the screen module. Wires to the SuperMini over SPI.'],
+ ['part_battery','#BFC3C9',4,'LiPo battery','1200 mAh, 6 × 34 × 50 mm. Sits in the fence on the back plate.'],
+ ['part_esp32','#1E1E22',6,'ESP32-C3 SuperMini','Runs the firmware: Wi-Fi sync, daily refresh, deep sleep.'],
+ ['part_esp32_chip','#4A4A50',6,'ESP32-C3 SuperMini','Runs the firmware: Wi-Fi sync, daily refresh, deep sleep.'],
+ ['part_esp32_usb','#CFD2D6',6,'ESP32-C3 SuperMini','Its USB-C is for flashing firmware before assembly.'],
+ ['part_charger','#2C55C0',6,'TP4056 charger','Charges the LiPo from USB-C and cuts off if it runs flat.'],
+ ['part_charger_usb','#CFD2D6',6,'USB-C charging port','Lines up with the slot in the side wall.'],
+ ['part_ldo','#2E7A3E',6,'3.3 V regulator','HT7333 or MCP1700: a few µA while the magnet sleeps.'],
+ ['part_switch','#151515',8,'Sync button','6 × 6 × 9.5 mm switch in a cradle. Press to sync, hold 8 s to forget Wi-Fi.'],
+ ['part_switch_plunger','#3A3A3A',8,'Sync button','6 × 6 × 9.5 mm switch in a cradle. Press to sync, hold 8 s to forget Wi-Fi.'],
+ ['crispwise_back_plate','plate',22,'Back plate','Holds the battery and boards, clamps the screen with four posts and clicks into the shell.'],
+ ['part_magnets','#C4C8CC',36,'Magnets','4 × N52 10 × 2 mm discs glued flush into the back.'],
+];
+const meshes=[];let shellMat,plateMat;
+const MODELS=await (await fetch('models.json')).json();
+const geo=k=>{const bin=atob(MODELS[k]),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+  const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.BufferAttribute(new Float32Array(u.buffer),3));return g};
+function setShell(c){shellMat.color.set(c)}
+PARTS.forEach(([f,col,dz,name,desc])=>{
+    const g=geo(f);g.computeVertexNormals();
+    let mat;
+    if(col==='shell'){mat=shellMat=new THREE.MeshStandardMaterial({color:'#216F54',roughness:.62,metalness:0})}
+    else if(col==='plate'){mat=plateMat=new THREE.MeshStandardMaterial({color:'#EDE3BC',roughness:.7})}
+    else mat=new THREE.MeshStandardMaterial({color:col,roughness:col==='#BFC3C9'||col==='#C4C8CC'||col==='#CFD2D6'?.35:.6,metalness:col==='#C4C8CC'||col==='#CFD2D6'?.35:.05});
+    const m=new THREE.Mesh(g,mat);m.userData={dz,name,desc};cad.add(m);meshes.push(m)});
+
+// the screen picture, just behind the window
+new THREE.TextureLoader().load('screen.png',tex=>{
+  tex.colorSpace=THREE.SRGBColorSpace;tex.anisotropy=8;
+  const plane=new THREE.Mesh(new THREE.PlaneGeometry(66.89,29.05),new THREE.MeshBasicMaterial({map:tex}));
+  plane.rotation.y=Math.PI;plane.position.set(-2.5,0,1.5);
+  plane.userData={dz:-16,name:'What the screen shows',desc:'Sample: the four foods to use first, days left, battery and date. Drawn from the same layout as the firmware.'};
+  cad.add(plane);meshes.push(plane);applyExplode()});
+document.getElementById('loading').remove();
+
+let explode=0,xray=false;
+function applyExplode(){meshes.forEach(m=>m.position.z=m.userData.dz*explode*1.4)}
+document.getElementById('explode').addEventListener('input',e=>{explode=+e.target.value;applyExplode()});
+document.getElementById('xray').addEventListener('click',e=>{xray=!xray;e.currentTarget.setAttribute('aria-pressed',xray);
+  shellMat.transparent=xray;shellMat.opacity=xray?.16:1;shellMat.depthWrite=!xray;shellMat.needsUpdate=true});
+document.querySelectorAll('.sw').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.sw').forEach(x=>x.setAttribute('aria-pressed',x===b));setShell(b.dataset.c)}));
+
+// camera views, eased
+const VIEWS={vFront:[70,48,190],vBack:[-60,40,-190],vTop:[0,190,40]};
+let tween=null;
+function go(id){document.querySelectorAll('[id^=v]').forEach(b=>b.setAttribute('aria-pressed',b.id===id));
+  const to=new THREE.Vector3(...VIEWS[id]).multiplyScalar(fit()).add(centre),from=camera.position.clone(),t0=performance.now();
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  tween=t=>{const k=reduce?1:Math.min(1,(t-t0)/650),e=1-Math.pow(1-k,3);camera.position.lerpVectors(from,to,e);if(k>=1)tween=null}}
+['vFront','vBack','vTop'].forEach(id=>document.getElementById(id).addEventListener('click',()=>go(id)));
+const fit=()=>{const a=stage.clientWidth/Math.max(1,stage.clientHeight);return a<1.35?1.35/a:1};
+camera.position.set(...VIEWS.vFront).multiplyScalar(fit()).add(centre);controls.target.copy(centre);
+
+// tap a part to name it
+const ray=new THREE.Raycaster(),ptr=new THREE.Vector2();let downAt=null;
+renderer.domElement.addEventListener('pointerdown',e=>downAt=[e.clientX,e.clientY]);
+renderer.domElement.addEventListener('pointerup',e=>{if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;
+  const r=renderer.domElement.getBoundingClientRect();ptr.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);
+  ray.setFromCamera(ptr,camera);const hit=ray.intersectObjects(meshes.filter(m=>!(xray&&m.material===shellMat)))[0];
+  if(!hit){pick.hidden=true;return}
+  const u=hit.object.userData;pick.innerHTML='';const b=document.createElement('b');b.textContent=u.name;pick.append(b,document.createTextNode(u.desc));pick.hidden=false});
+
+function size(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()}
+new ResizeObserver(size).observe(stage);size();
+renderer.setAnimationLoop(t=>{if(tween)tween(t);controls.update();renderer.render(scene,camera)});
+window.__viewer={go,setExplode:v=>{explode=v;applyExplode()},meshes};
+</script>
+
+</body></html>
