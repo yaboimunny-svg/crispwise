@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="http://rsams-drupal-nginx/en">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://recalls-rappels.canada.ca/en">
   <channel>
     <title>Health and safety recalls and alerts</title>
-    <link>http://rsams-drupal-nginx/en</link>
+    <link>https://recalls-rappels.canada.ca/en</link>
     <description>Canadian Food Inspection Agency</description>
     <language>en</language>
     
     <item>
   <title>Landwash Brewery brand Ruby Line Raspberry Lime Sour Ale and Landwash Fan Favourites recalled due to bulging cans</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/landwash-brewery-brand-ruby-line-raspberry-lime-sour-ale-and-landwash-fan-favourites</link>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/landwash-brewery-brand-ruby-line-raspberry-lime-sour-ale-and-landwash-fan-favourites</link>
   <description>Landwash Brewery brand Ruby Line Raspberry Lime Sour Ale and Landwash Fan Favourites recalled due to bulging cans.
 </description>
   <pubDate>2026-12-03T12:00:00</pubDate>
@@ -17,7 +17,7 @@
     </item>
 <item>
   <title>Green Giant brand Cream Style Corn recalled due to pieces of plastic</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/green-giant-brand-cream-style-corn-recalled-due-pieces-plastic</link>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/green-giant-brand-cream-style-corn-recalled-due-pieces-plastic</link>
   <description>Green Giant brand Cream Style Corn recalled due to pieces of plastic.
 </description>
   <pubDate>2026-12-02T12:00:00</pubDate>
@@ -26,7 +26,7 @@
     </item>
 <item>
   <title>Prana Organic brand Chia Love Protein Overnight Chia Oats - Blueberry Muffin recalled due to pieces of sharp woody stems</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/prana-organic-brand-chia-love-protein-overnight-chia-oats-blueberry-muffin-recalled</link>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/prana-organic-brand-chia-love-protein-overnight-chia-oats-blueberry-muffin-recalled</link>
   <description>Prana Organic brand Chia Love Protein Overnight Chia Oats - Blueberry Muffin recalled due to pieces of sharp woody stems.&amp;nbsp;
 </description>
   <pubDate>2026-12-02T12:00:00</pubDate>
