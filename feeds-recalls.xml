@@ -1,14 +1,23 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="http://rsams-drupal-nginx/en">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://recalls-rappels.canada.ca/en">
   <channel>
     <title>Health and safety recalls and alerts</title>
-    <link>http://rsams-drupal-nginx/en</link>
+    <link>https://recalls-rappels.canada.ca/en</link>
     <description>Canadian Food Inspection Agency</description>
     <language>en</language>
     
     <item>
+  <title>Quoriom+ brand Probiotics Honey Herb recalled due to yeast and mold</title>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/quoriom-brand-probiotics-honey-herb-recalled-due-yeast-and-mold</link>
+  <description>Quoriom+ brand Probiotics Honey Herb recalled due to yeast and mold.
+</description>
+  <pubDate>2026-12-10T12:00:00</pubDate>
+    <dc:creator>CFIA</dc:creator>
+    <guid isPermaLink="false">83097</guid>
+    </item>
+<item>
   <title>“Chicken Bnls Sknls Thigh CP” (fresh) recalled due to spoilage</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/chicken-bnls-sknls-thigh-cp-fresh-recalled-due-spoilage</link>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/chicken-bnls-sknls-thigh-cp-fresh-recalled-due-spoilage</link>
   <description>“Chicken Bnls Sknls Thigh CP” (fresh) recalled due to spoilage.
 </description>
   <pubDate>2026-12-10T12:00:00</pubDate>
@@ -17,21 +26,12 @@
     </item>
 <item>
   <title>Cold Grind brand Organic Turmeric Powder recalled due to non-permitted colour</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/cold-grind-brand-organic-turmeric-powder-recalled-due-non-permitted-colour</link>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/cold-grind-brand-organic-turmeric-powder-recalled-due-non-permitted-colour</link>
   <description>Cold Grind brand Organic Turmeric Powder recalled due to non-permitted colour.
 </description>
   <pubDate>2026-12-10T12:00:00</pubDate>
     <dc:creator>CFIA</dc:creator>
     <guid isPermaLink="false">83022</guid>
-    </item>
-<item>
-  <title>Various brands of walnuts recalled due to shell fragments</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/various-brands-walnuts-recalled-due-shell-fragments</link>
-  <description>Various brands of walnuts recalled due to shell fragments.
-</description>
-  <pubDate>2026-12-09T12:00:00</pubDate>
-    <dc:creator>CFIA</dc:creator>
-    <guid isPermaLink="false">83080</guid>
     </item>
 
   </channel>
