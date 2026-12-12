@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="http://rsams-drupal-nginx/en">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://recalls-rappels.canada.ca/en">
   <channel>
     <title>Health and safety recalls and alerts</title>
-    <link>http://rsams-drupal-nginx/en</link>
+    <link>https://recalls-rappels.canada.ca/en</link>
     <description>Canadian Food Inspection Agency</description>
     <language>en</language>
     
     <item>
   <title>Paras brand Wheat Free Flour recalled due to undeclared wheat</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/paras-brand-wheat-free-flour-recalled-due-undeclared-wheat-0</link>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/paras-brand-wheat-free-flour-recalled-due-undeclared-wheat-0</link>
   <description>The affected products are being recalled from the marketplace because they contain wheat which is not declared on the label.
 </description>
   <pubDate>2026-12-11T12:00:00</pubDate>
@@ -17,7 +17,7 @@
     </item>
 <item>
   <title>Coalho Cheese - Cut, No Skewers and Dadinho Coalho Cheese recalled due to Staphylococcus aureus</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/coalho-cheese-cut-no-skewers-and-dadinho-coalho-cheese-recalled-due-staphylococcus</link>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/coalho-cheese-cut-no-skewers-and-dadinho-coalho-cheese-recalled-due-staphylococcus</link>
   <description>Coalho Cheese - Cut, No Skewers and Dadinho Coalho Cheese recalled due to Staphylococcus aureus.
 </description>
   <pubDate>2026-12-11T12:00:00</pubDate>
@@ -26,7 +26,7 @@
     </item>
 <item>
   <title>Top Grass Cattle Company brand Lean Ground Beef, Grass Fed (frozen) recalled due to spoilage</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/top-grass-cattle-company-brand-lean-ground-beef-grass-fed-frozen-recalled-due-spoilage</link>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/top-grass-cattle-company-brand-lean-ground-beef-grass-fed-frozen-recalled-due-spoilage</link>
   <description>Top Grass Cattle Company brand Lean Ground Beef, Grass Fed (frozen) recalled due to spoilage.
 </description>
   <pubDate>2026-12-11T12:00:00</pubDate>
