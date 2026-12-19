@@ -1,38 +1,37 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="http://rsams-drupal-nginx/en">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://recalls-rappels.canada.ca/en">
   <channel>
     <title>Health and safety recalls and alerts</title>
-    <link>http://rsams-drupal-nginx/en</link>
+    <link>https://recalls-rappels.canada.ca/en</link>
     <description>Canadian Food Inspection Agency</description>
     <language>en</language>
     
     <item>
-  <title>Dal &amp; Chal brand Butter Chicken Curry recalled due to undeclared peanut and mustard</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/dal-chal-brand-butter-chicken-curry-recalled-due-undeclared-peanut-and-mustard</link>
-  <description>Dal &amp;amp; Chal brand Butter Chicken Curry recalled due to undeclared peanut and mustard.
+  <title>État Végétal brand Our Arancinis – Dried Tomatoes and Basil recalled due to undeclared milk</title>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/etat-vegetal-brand-our-arancinis-dried-tomatoes-and-basil-recalled-due-undeclared-milk</link>
+  <description>The affected products&amp;nbsp;are being recalled from the marketplace because they may contain milk which is not declared on the label.
 </description>
   <pubDate>2026-12-18T12:00:00</pubDate>
     <dc:creator>CFIA</dc:creator>
-    <guid isPermaLink="false">83125</guid>
+    <guid isPermaLink="false">83137</guid>
     </item>
 <item>
-  <title>President's Choice brand Gluten Free Chicken Strips, Gluten Free Chicken Burgers and Gluten Free Chicken Nuggets recalled due to undeclared wheat</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/president-s-choice-brand-gluten-free-chicken-strips-gluten-free-chicken-burgers-and</link>
-  <description>The food recall warning issued on&amp;nbsp;2026-12-14&amp;nbsp;has been updated to include additional product information, marked by an asterisk (*).&amp;nbsp;
-The affected products&amp;nbsp;are being recalled from the marketplace because they contain wheat which is not declared on the label.
+  <title>XQ brand Spicy Chili Sauce recalled due to undeclared sesame</title>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/xq-brand-spicy-chili-sauce-recalled-due-undeclared-sesame</link>
+  <description>The affected product is being recalled from the marketplace because it contains sesame which is not declared on the label.
 </description>
-  <pubDate>2026-12-17T12:00:00</pubDate>
+  <pubDate>2026-12-18T12:00:00</pubDate>
     <dc:creator>CFIA</dc:creator>
-    <guid isPermaLink="false">83113</guid>
+    <guid isPermaLink="false">83133</guid>
     </item>
 <item>
-  <title>Factor brand Caprese Chicken Penne with Pesto Cream &amp; Spinach recalled due to undeclared egg</title>
-  <link>http://rsams-drupal-nginx/en/alert-recall/factor-brand-caprese-chicken-penne-pesto-cream-spinach-recalled-due-undeclared-egg</link>
-  <description>Factor brand Caprese Chicken Penne with Pesto Cream &amp;amp; Spinach recalled due to undeclared egg.
+  <title>Hanes Hummus brand Hot Date Hummus  recalled due to undeclared peanut</title>
+  <link>https://recalls-rappels.canada.ca/en/alert-recall/hanes-hummus-brand-hot-date-hummus-recalled-due-undeclared-peanut</link>
+  <description>The affected product&amp;nbsp;is&amp;nbsp;being recalled from the marketplace because it&amp;nbsp;contains&amp;nbsp;peanut which is not declared on the label.
 </description>
-  <pubDate>2026-12-16T12:00:00</pubDate>
+  <pubDate>2026-12-18T12:00:00</pubDate>
     <dc:creator>CFIA</dc:creator>
-    <guid isPermaLink="false">83120</guid>
+    <guid isPermaLink="false">83132</guid>
     </item>
 
   </channel>
