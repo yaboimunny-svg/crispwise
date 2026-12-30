@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
-<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="https://recalls-rappels.canada.ca/en">
+<rss xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:foaf="http://xmlns.com/foaf/0.1/" xmlns:og="http://ogp.me/ns#" xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#" xmlns:schema="http://schema.org/" xmlns:sioc="http://rdfs.org/sioc/ns#" xmlns:sioct="http://rdfs.org/sioc/types#" xmlns:skos="http://www.w3.org/2004/02/skos/core#" xmlns:xsd="http://www.w3.org/2001/XMLSchema#" version="2.0" xml:base="http://rsams-drupal-nginx/en">
   <channel>
     <title>Health and safety recalls and alerts</title>
-    <link>https://recalls-rappels.canada.ca/en</link>
+    <link>http://rsams-drupal-nginx/en</link>
     <description>Canadian Food Inspection Agency</description>
     <language>en</language>
     
     <item>
   <title>Farm Boy and King's Vegetarian brand Vegan Tikka Masala recalled due to undeclared peanut and sesame</title>
-  <link>https://recalls-rappels.canada.ca/en/alert-recall/farm-boy-and-king-s-vegetarian-brand-vegan-tikka-masala-recalled-due-undeclared-peanut</link>
+  <link>http://rsams-drupal-nginx/en/alert-recall/farm-boy-and-king-s-vegetarian-brand-vegan-tikka-masala-recalled-due-undeclared-peanut</link>
   <description>Farm Boy and King's Vegetarian brand Vegan Tikki Masala recalled due to undeclared peanut and sesame.
 </description>
   <pubDate>2026-12-29T12:00:00</pubDate>
@@ -17,7 +17,7 @@
     </item>
 <item>
   <title>Cadbury brand Dairy Milk Oreo Candy (treat size bar) recalled due to undeclared pistachio</title>
-  <link>https://recalls-rappels.canada.ca/en/alert-recall/cadbury-brand-dairy-milk-oreo-candy-treat-size-bar-recalled-due-undeclared-pistachio-0</link>
+  <link>http://rsams-drupal-nginx/en/alert-recall/cadbury-brand-dairy-milk-oreo-candy-treat-size-bar-recalled-due-undeclared-pistachio-0</link>
   <description>Cadbury brand Dairy Milk Oreo Candy (treat size bar) recalled due to undeclared pistachio.
 </description>
   <pubDate>2026-12-29T12:00:00</pubDate>
@@ -26,7 +26,7 @@
     </item>
 <item>
   <title>Terra Coffee brand Marshmallow Bliss Hot Chocolate recalled due to undeclared soy</title>
-  <link>https://recalls-rappels.canada.ca/en/alert-recall/terra-coffee-brand-marshmallow-bliss-hot-chocolate-recalled-due-undeclared-soy</link>
+  <link>http://rsams-drupal-nginx/en/alert-recall/terra-coffee-brand-marshmallow-bliss-hot-chocolate-recalled-due-undeclared-soy</link>
   <description>The affected products are being recalled from the marketplace because they contain soy which is not declared on the label.
 </description>
   <pubDate>2026-12-24T12:00:00</pubDate>
